@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jenelou Mercadero | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<img src="image/Jinilu_img.png" alt="Profile Picture">
+<h1>Jenelou Mercadero</h1>
+<p class="typing"></p>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#parallax">Portfolio</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about" class="hidden">
+<h2>About Me</h2>
+<p>
+I’m a creative web developer skilled in HTML, CSS, and JavaScript. 
+I create responsive, modern, and user-friendly websites.
+</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="hidden">
+<h2>My Skills</h2>
+
+<div class="skill">
+<p>HTML</p>
+<div class="skill-bar">
+<div class="skill-fill html">90%</div>
+</div>
+</div>
+
+<div class="skill">
+<p>CSS</p>
+<div class="skill-bar">
+<div class="skill-fill css">85%</div>
+</div>
+</div>
+
+<div class="skill">
+<p>JavaScript</p>
+<div class="skill-bar">
+<div class="skill-fill js">75%</div>
+</div>
+</div>
+
+<div class="skill">
+<p>Responsive Design</p>
+<div class="skill-bar">
+<div class="skill-fill responsive">80%</div>
+</div>
+</div>
+
+</section>
+
+<!-- PARALLAX -->
+<section id="parallax" class="parallax">
+<div class="parallax-content">
+<h2>Welcome to My Portfolio</h2>
+<p>I build beautiful and modern websites</p>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="hidden">
+<h2>My Projects</h2>
+
+<div class="project-card hidden">
+<h3>Portfolio Website</h3>
+<p>
+- Professional portfolio website showcasing skills and projects.<br>
+- Simple and elegant personal website using HTML and CSS.<br>
+- Interactive and responsive personal portfolio.
+</p>
+</div>
+
+<div class="project-card hidden">
+<h3>Business Website</h3>
+<p>
+- Professional and sleek business website.<br>
+- Modern company website with user-friendly interface.<br>
+- Clean UI/UX design.
+</p>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="hidden">
+<h2>Contact Me</h2>
+<p>Email: 1-230410@asiatech.edu.ph</p>
+<p>Phone: 09318002720</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Jenelou Mercadero</p>
+</footer>
+
+<!-- JS ANIMATIONS -->
+<script>
+
+/* SCROLL ANIMATION */
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+
+/* TYPING EFFECT */
+const text = ["Web Developer", "Designer", "Freelancer"];
+let i = 0;
+let j = 0;
+let currentText = "";
+let isDeleting = false;
+
+function type(){
+currentText = text[i];
+
+if(!isDeleting){
+document.querySelector(".typing").textContent = currentText.substring(0,j++);
+if(j > currentText.length){
+isDeleting = true;
+setTimeout(type,1000);
+return;
+}
+}else{
+document.querySelector(".typing").textContent = currentText.substring(0,j--);
+if(j === 0){
+isDeleting = false;
+i = (i + 1) % text.length;
+}
+}
+setTimeout(type,100);
+}
+type();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+scroll-behavior:smooth;
+}
+
+body{
+background:#e0a8e0;
+}
+
+/* HEADER */
+header{
+background:linear-gradient(135deg,#97398b,#eb8db4);
+color:white;
+padding:60px;
+text-align:center;
+}
+
+header img{
+width:250px;
+height:250px;
+border-radius:50%;
+border:8px solid white;
+box-shadow:0 8px 25px rgba(0,0,0,0.3);
+transition:0.5s;
+}
+
+header img:hover{
+transform:scale(1.1) rotate(3deg);
+}
+
+/* TYPING TEXT */
+.typing{
+margin-top:10px;
+font-size:20px;
+border-right:3px solid white;
+display:inline-block;
+padding-right:5px;
+}
+
+/* NAV */
+nav{
+background:white;
+padding:15px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav a{
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+color:#4e73df;
+position:relative;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+width:0;
+height:3px;
+left:0;
+bottom:-5px;
+background:#4e73df;
+transition:0.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* SECTION */
+section{
+padding:60px;
+max-width:900px;
+margin:auto;
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+position:relative;
+}
+
+h2::after{
+content:'';
+width:50px;
+height:4px;
+background:#4e73df;
+display:block;
+margin:10px auto;
+transition:0.3s;
+}
+
+h2:hover::after{
+width:100px;
+}
+
+/* SCROLL ANIMATION */
+.hidden{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* SKILLS */
+.skill{
+margin-bottom:20px;
+}
+
+.skill-bar{
+background:#ddd;
+border-radius:20px;
+}
+
+.skill-fill{
+padding:10px;
+color:white;
+text-align:right;
+border-radius:20px;
+animation:fill 2s ease forwards;
+transition:0.3s;
+}
+
+.skill-fill:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(255,255,255,0.7);
+}
+
+.html{ width:90%; background:#510458; }
+.css{ width:85%; background:#264de4; }
+.js{ width:75%; background:#e60e93; color:black; }
+.responsive{ width:80%; background:#f03c24; }
+
+@keyframes fill{
+from{width:0;}
+}
+
+/* PARALLAX */
+.parallax{
+background-image:url("image/img.elu.jpg");
+height:400px;
+background-attachment:fixed;
+background-position:center;
+background-size:cover;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.parallax-content{
+background:rgba(0,0,0,0.5);
+color:white;
+padding:20px;
+border-radius:10px;
+animation:zoomIn 2s;
+}
+
+@keyframes zoomIn{
+0%{transform:scale(0.8); opacity:0;}
+100%{transform:scale(1); opacity:1;}
+}
+
+/* PROJECT */
+.project-card{
+background:white;
+padding:20px;
+margin:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+border-radius:10px;
+transition:0.4s;
+}
+
+.project-card:hover{
+transform:translateY(-10px) scale(1.03);
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* FOOTER */
+footer{
+background:#4e73df;
+color:white;
+text-align:center;
+padding:20px;
+transition:0.3s;
+}
+
+footer:hover{
+background:#2e59d9;
+}
